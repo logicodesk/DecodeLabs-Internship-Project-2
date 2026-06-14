@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "smartcopy-ai-backend"
+version = "1.0.0"
+description = "SmartCopy AI — FastAPI backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.14",
+    "uvicorn[standard]==0.35.0",
+    "prisma==0.15.0",
+    "openai==1.97.0",
+    "fastapi-clerk-auth==0.0.9",
+    "reportlab==4.4.2",
+    "python-docx==1.2.0",
+    "python-dotenv==1.1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis==6.136.2",
+    "pytest==8.4.1",
+    "pytest-asyncio==0.26.0",
+    "httpx==0.28.1",
+    "pytest-cov==6.2.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "*/migrations/*"]
+
+[tool.coverage.report]
+show_missing = true

@@ -1,0 +1,49 @@
+generator client {
+  provider             = "prisma-client-py"
+  interface            = "asyncio"
+  recursive_type_depth = 5
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Users {
+  id            String          @id @default(cuid())
+  clerkId       String          @unique
+  name          String
+  email         String          @unique
+  createdAt     DateTime        @default(now())
+  campaigns     Campaigns[]
+  brandProfiles BrandProfiles[]
+}
+
+model Campaigns {
+  id              String   @id @default(cuid())
+  userId          String
+  productName     String
+  platform        String
+  prompt          String
+  generatedOutput Json?
+  marketingScore  Json?
+  createdAt       DateTime @default(now())
+  user            Users    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model BrandProfiles {
+  id             String  @id @default(cuid())
+  userId         String
+  brandName      String
+  brandVoice     String
+  industry       String?
+  targetAudience String?
+  preferredTone  String?
+  user           Users   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
